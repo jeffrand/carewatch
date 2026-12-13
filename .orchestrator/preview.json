@@ -1,20 +1,21 @@
 {
-  "auto_generated": true,
-  "kind": "placeholder",
+  "kind": "node",
   "cwd": ".",
+  "setup": [
+    "npm",
+    "run",
+    "setup:preview"
+  ],
   "cmd": [
-    "{sys_python}",
-    "-m",
-    "http.server",
-    "{port}",
-    "--bind",
-    "127.0.0.1",
-    "--directory",
-    ".orchestrator/preview_placeholder"
+    "node",
+    "--no-warnings=ExperimentalWarning",
+    "dist/server/index.js"
   ],
   "env": {
+    "NODE_ENV": "production",
     "HOST": "127.0.0.1",
     "PORT": "{port}"
   },
-  "startup_timeout": 8.0
+  "health_path": "/api/health",
+  "startup_timeout": 15.0
 }
